@@ -1858,8 +1858,10 @@ static int requestSetupDataCall(PROFILE_T *profile, int curIpFamily) {
             dbg_time("call_end_reason_verbose is %d", verbose_call_end_reason);
         }
 
-        free(pResponse);
-        return le16_to_cpu(pMUXMsg->QMUXMsgHdrResp.QMUXError);
+        //free(pResponse);
+        err = le16_to_cpu(pMUXMsg->QMUXMsgHdrResp.QMUXError);
+	free(pResponse);
+	return err;
     }
 
     if (curIpFamily == IpFamilyV4) {
